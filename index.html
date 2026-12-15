@@ -1,217 +1,65 @@
 <!doctype html>
-<html lang="uk">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STEM-пригода — Таємниця Різдвяної зірки</title>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17366b"><title>Таємниця Різдвяної зірки — STEM-пригода</title>
 <style>
-:root{
- --navy:#17264b;--blue:#244879;--sky:#dff4ff;--ice:#bfe6f5;--gold:#ffd166;
- --yellow:#ffe89a;--cream:#fff9e9;--pink:#ffd7e5;--mint:#c9f1dc;
- --ink:#203354;--white:#fff;--shadow:0 14px 34px rgba(23,38,75,.16);
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);
- background:linear-gradient(180deg,#17264b 0,#244879 390px,#e8f7ff 390px,#f9fcff 100%);min-height:100vh}
-button{font:inherit;cursor:pointer}
-.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
-.hero{color:white;padding:34px 0 26px;position:relative;overflow:hidden}
-.hero:before,.hero:after{content:"✦";position:absolute;color:#ffe89a;opacity:.8;font-size:42px}
-.hero:before{top:34px;left:7%}.hero:after{right:8%;top:115px;font-size:27px}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:900;letter-spacing:.08em;color:#c9eaff;font-size:13px}
-.pill{background:#ffffff20;border:1px solid #ffffff50;border-radius:999px;padding:8px 14px;font-size:13px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:30px 0 6px}
-h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:10px 0 14px;color:#ffe08a;text-shadow:0 4px 0 #a96c31}
-.hero p{font-size:clamp(16px,2vw,20px);line-height:1.5;color:#e9f6ff;max-width:610px}
-.hero-art{min-height:245px;display:grid;place-items:center;position:relative}
-.star{font-size:150px;line-height:1;color:#ffd166;filter:drop-shadow(0 0 18px #ffe89a);animation:glow 2.5s ease-in-out infinite}
-.moon{position:absolute;right:12%;top:12px;font-size:46px}.owl{position:absolute;bottom:7px;left:14%;font-size:62px}
-.girl{position:absolute;bottom:2px;right:13%;font-size:70px}
-@keyframes glow{50%{filter:drop-shadow(0 0 34px #fff2b3);transform:scale(1.04)}}
-main{padding:22px 0 54px}
-.intro{background:white;border-radius:24px;padding:20px 24px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;margin-top:-2px}
-.intro .icon{font-size:42px}.intro p{margin:4px 0;line-height:1.5}
-.progress-card{margin:22px 0;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
-.progress-head{display:flex;justify-content:space-between;gap:12px;font-weight:800}
-.track{height:13px;border-radius:20px;background:#e9eff8;overflow:hidden;margin-top:10px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#6ccba4,#ffd166);transition:width .35s}
-.section-title{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
-.section-title h2{font-size:clamp(23px,3vw,32px);margin:0;color:var(--navy)}
-.section-title span{font-size:30px}
-.quest{background:white;border-radius:24px;box-shadow:var(--shadow);padding:22px;margin:16px 0;position:relative;overflow:hidden}
-.quest:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#eaf7ff;right:-50px;top:-55px;z-index:0}
-.quest>*{position:relative;z-index:1}
-.qhead{display:flex;gap:14px;align-items:flex-start}
-.qnum{flex:0 0 48px;height:48px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;font-size:24px;font-weight:900;color:#76501a}
-.qhead h3{margin:0 0 5px;font-size:22px;color:var(--navy)}
-.qhead p{margin:0;line-height:1.45}
-.prompt{margin:17px 0 12px;font-weight:800}
-.options{display:flex;gap:10px;flex-wrap:wrap}
-.choice{border:2px solid #dce8f5;background:#f7fbff;color:var(--ink);padding:12px 16px;border-radius:15px;font-weight:750;transition:.15s}
-.choice:hover{transform:translateY(-2px);border-color:#7db8e4}
-.choice.selected{border-color:#4b9bcd;background:#e5f5ff}
-.choice.correct{border-color:#48b889;background:#e2f8ee}
-.choice.wrong{border-color:#e98c9c;background:#fff0f2}
-.feedback{min-height:28px;margin:12px 0 0;font-weight:750}
-.feedback.good{color:#18794e}.feedback.try{color:#a64a54}
-.hint{margin-top:10px;border:0;background:transparent;color:#3e6e9e;text-decoration:underline;font-weight:700;padding:5px 0}
-.hintbox{display:none;background:#fff7db;border-radius:12px;padding:10px 13px;margin-top:8px;line-height:1.45}
-.hintbox.show{display:block}
-.order{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.order-slot{min-width:130px;min-height:52px;padding:10px;border:2px dashed #b6cce1;border-radius:14px;background:#f8fbff;display:grid;place-items:center;font-weight:800}
-.order-slot.filled{border-style:solid;background:#e9f8f1}
-.parts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.part{padding:11px 13px;background:#eef5ff;border:2px solid #d3e1f2;border-radius:13px;font-weight:800}
-.part.used{opacity:.4;text-decoration:line-through}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.primary{border:0;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:850;box-shadow:0 5px 0 #0e1933}
-.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #0e1933}
-.secondary{border:2px solid #d7e4f1;background:white;color:var(--navy);padding:10px 16px;border-radius:14px;font-weight:800}
-.finish{background:linear-gradient(135deg,#fff2bd,#ffe0eb);border-radius:25px;padding:24px;text-align:center;box-shadow:var(--shadow);margin-top:26px}
-.finish .medal{font-size:62px}
-.finish h2{margin:6px 0;color:var(--navy)}
-footer{text-align:center;padding:22px;color:#58708f;font-size:13px}
-.small{font-size:13px;color:#647995}
-@media(max-width:720px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-art{min-height:180px}.star{font-size:120px}.hero p{margin-left:auto;margin-right:auto}.intro{align-items:flex-start}.quest{padding:18px}.choice{flex:1 1 42%}.order-slot{min-width:100px;flex:1}}
-</style>
-</head>
-<body>
-<header class="hero">
- <div class="wrap">
-  <div class="topline"><div class="brand">✨ STEM-КЛУБ ДЛЯ ПОЧАТКІВЦІВ</div><div class="pill">Пригода № 01 · 5–7 років</div></div>
-  <div class="hero-grid">
-   <div>
-    <div class="pill">❄️ Зимова місія</div>
-    <h1>Таємниця<br>Різдвяної зірки</h1>
-    <p>Зірка над казковим містечком згасла. Допоможи героям повернути її сяйво! На тебе чекають математичні загадки, досліди та винаходи.</p>
-   </div>
-   <div class="hero-art" aria-label="Золота зірка, совеня та дівчинка">
-    <div class="moon">🌙</div><div class="star">★</div><div class="owl">🦉</div><div class="girl">🧒🏻</div>
-   </div>
-  </div>
- </div>
-</header>
-<main class="wrap">
- <div class="intro"><div class="icon">🧭</div><div><strong>Твоя місія</strong><p>Виконуй завдання у своєму темпі. Натискай на відповіді, читай підказки й збирай зірочки. Можна проходити пригоду частинами!</p></div></div>
- <div class="progress-card">
-  <div class="progress-head"><span>⭐ Зібрано зірочок</span><span id="score">0 із 5</span></div>
-  <div class="track"><div class="fill" id="progress"></div></div>
- </div>
+:root{--blue:#17366b;--blue2:#28589a;--ice:#e9f7ff;--cream:#fffaf0;--gold:#ffd34e;--pink:#ff8fa9;--mint:#83dfc0;--ink:#20375e;--shadow:0 12px 0 #d6e9f5,0 18px 30px #15335b20}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'Trebuchet MS',system-ui,sans-serif;background:linear-gradient(#c9eaff,#f6fbff 500px,#fff8ed);overflow-x:hidden}button{font:inherit;cursor:pointer}.snow{position:fixed;inset:0;pointer-events:none;z-index:5;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 2px,transparent 2.5px);background-size:75px 75px,120px 120px;background-position:0 0,35px 45px;opacity:.45;animation:snow 18s linear infinite}@keyframes snow{to{background-position:0 600px,35px 645px}}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}.hero{padding:18px 0 30px;background:linear-gradient(145deg,#102653,#24538c 70%,#3c78ad);color:#fff;position:relative;overflow:hidden}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.logo{font-weight:1000;letter-spacing:.06em;color:#ffdf72}.tag{border:2px solid #ffffff55;background:#ffffff18;border-radius:30px;padding:8px 13px;font-size:13px}.heroimg{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:28px;margin:20px auto 0;border:5px solid #ffe49a;box-shadow:0 12px 0 #0c2147,0 22px 50px #061a3b80}.intro{text-align:center;padding:24px 10px 6px}.intro h1{font-size:clamp(30px,5vw,54px);line-height:1.03;margin:0 0 10px;color:#ffe17a;text-shadow:0 4px #9d5a25}.intro p{font-size:clamp(16px,2vw,20px);line-height:1.5;max-width:720px;margin:0 auto;color:#f2f8ff}.start{margin:18px auto 0;background:var(--gold);color:#51380b;border:0;border-radius:22px;padding:14px 24px;font-size:19px;font-weight:1000;box-shadow:0 6px 0 #b67a20;transition:.15s}.start:active{transform:translateY(4px);box-shadow:0 2px #b67a20}main{padding:24px 0 60px}.buddy{display:flex;align-items:center;gap:14px;background:white;border:3px solid #c8e8f8;border-radius:24px;padding:14px 18px;box-shadow:var(--shadow);margin:8px auto 22px;max-width:900px}.buddyface{font-size:48px;flex:0 0 auto;filter:drop-shadow(0 3px #d5e9f4)}.buddy p{margin:4px 0;line-height:1.45}.buddy strong{color:#23518c;font-size:18px}.maptitle{text-align:center;font-size:clamp(25px,4vw,36px);margin:28px 0 16px;color:#17366b}.map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 auto 24px}.stop{border:3px solid #fff;background:#fff;border-radius:22px;padding:12px 8px;box-shadow:0 6px 0 #c8dfed,0 10px 18px #16365a18;text-align:center;color:var(--ink);font-weight:900;transition:.18s}.stop:hover{transform:translateY(-5px) rotate(-1deg)}.stop .emoji{display:block;font-size:34px;margin-bottom:6px}.stop small{display:block;font-size:12px;color:#6480a1;margin-top:4px}.stop.done{background:#e4fff4;border-color:#83dfc0}.progressbox{background:white;border-radius:22px;padding:15px 18px;box-shadow:var(--shadow);max-width:850px;margin:20px auto}.progressline{display:flex;justify-content:space-between;gap:10px;font-weight:900}.bar{height:18px;border-radius:20px;background:#e6eff7;margin-top:10px;overflow:hidden;border:2px solid #d4e6f2}.barin{height:100%;width:0;background:linear-gradient(90deg,#77dcb7,#ffcf50);transition:width .4s;border-radius:20px}.scene{background:#fff;border:4px solid #fff;border-radius:28px;box-shadow:var(--shadow);margin:24px auto;padding:18px;max-width:920px;scroll-margin-top:20px}.scenehead{display:flex;align-items:center;gap:12px;margin-bottom:12px}.num{width:48px;height:48px;border-radius:17px;background:#ffe18a;display:grid;place-items:center;font-size:24px;font-weight:1000;color:#684710;box-shadow:0 4px #d9a944}.scene h2{font-size:clamp(21px,3vw,29px);margin:0;color:#1c477e}.scene p{line-height:1.5;margin:5px 0}.sceneimg{width:100%;max-height:260px;object-fit:cover;border-radius:20px;border:3px solid #d9effb;margin:8px 0 12px}.say{background:#eff9ff;border-radius:18px;padding:13px 15px;font-size:18px;font-weight:900;margin:12px 0}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice{min-height:95px;border:3px solid #d7e9f5;border-radius:20px;background:#f7fcff;color:#25466f;font-weight:900;font-size:17px;padding:12px;box-shadow:0 4px 0 #d3e5f0;transition:.15s}.choice .big{display:block;font-size:34px;margin-bottom:4px}.choice:hover{transform:translateY(-3px);border-color:#79bce4}.choice.good{background:#e3fff3;border-color:#68cba4;box-shadow:0 4px #43a982}.choice.bad{background:#fff0f3;border-color:#ff9bad;animation:shake .25s}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.feedback{min-height:34px;margin:12px 2px 0;font-weight:900;font-size:17px}.hintbtn{border:0;background:#fff0bd;color:#73500d;padding:10px 15px;border-radius:14px;font-weight:900;margin-top:7px}.hint{display:none;background:#fff8df;border:2px dashed #f0cc69;border-radius:15px;padding:11px 14px;margin-top:8px;line-height:1.45}.hint.show{display:block}.win{display:none;background:#e4fff4;border:2px solid #8ad8b7;border-radius:18px;padding:14px;margin-top:14px;font-weight:900}.win.show{display:block}.final{max-width:920px;margin:30px auto 0;background:linear-gradient(135deg,#fff0b8,#ffe1ed,#e1f7ff);border:4px solid white;border-radius:28px;padding:20px;text-align:center;box-shadow:var(--shadow)}.final img{width:100%;max-height:280px;object-fit:cover;border-radius:20px}.final h2{font-size:clamp(25px,4vw,38px);color:#17366b;margin:12px 0}.final p{font-size:18px;line-height:1.5}.reset{background:#17366b;color:white;border:0;border-radius:16px;padding:12px 18px;font-weight:900;box-shadow:0 5px #0c2147}footer{text-align:center;padding:25px;color:#54718f;font-weight:700}@media(max-width:720px){.map{grid-template-columns:repeat(2,1fr)}.map .stop:last-child{grid-column:1/-1}.choices{grid-template-columns:1fr}.choice{min-height:74px;display:flex;align-items:center;gap:12px;text-align:left}.choice .big{font-size:30px;margin:0}.heroimg{border-width:3px;border-radius:18px}.scene{padding:13px}.buddy{align-items:flex-start}}
 
- <div class="section-title"><span>🔭</span><h2>П’ять випробувань дослідника</h2></div>
+/* Ігрові мінілабораторії */
+.minigame{margin:18px 0 4px;padding:17px;border:3px dashed #f2c85d;border-radius:24px;background:linear-gradient(135deg,#fff9df,#f0fbff)}
+.minigame h3{margin:0 0 8px;color:#174477;font-size:22px}.minigame p{margin:5px 0 12px}
+.starboard{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;min-height:100px;padding:12px;background:#e5f5ff;border-radius:18px}
+.starbit{width:54px;height:54px;border:2px solid #e8b93d;border-radius:16px;background:#fff2b8;font-size:30px;box-shadow:0 4px #d5a53c;transition:.2s}.starbit:active{transform:scale(.92)}.starbit.used{background:#bff0dc;border-color:#5cb990;box-shadow:0 4px #419b78;transform:rotate(12deg)}
+.starstatus,.labresult{font-weight:900;min-height:28px;margin-top:10px;color:#24558c}
+.labmaterials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.material{border:3px solid #d3e7f3;background:#fff;border-radius:18px;padding:12px 8px;font-weight:900;color:#23466e;box-shadow:0 4px #c9dce9;min-height:104px}.material span{display:block;font-size:35px;margin-bottom:4px}.material.active{border-color:#ffc94b;background:#fff4c9;box-shadow:0 4px #d7a83b}.beam{height:16px;background:#d9eaf5;border-radius:20px;margin:14px 0;overflow:hidden}.beam i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff07b,#ffb52e);border-radius:20px;transition:width .5s}.mini-reset{border:0;border-radius:14px;background:#28589a;color:#fff;padding:10px 14px;font-weight:900;margin-top:8px}
+@media(max-width:600px){.labmaterials{grid-template-columns:1fr}.material{display:flex;align-items:center;gap:12px;min-height:70px;text-align:left}.material span{margin:0}}
 
- <section class="quest" id="q1">
-  <div class="qhead"><div class="qnum">1</div><div><h3>Математичний слід</h3><p>Совеня знайшло кілька фігур. Допоможи відшукати ту, що схожа на Різдвяну зірку.</p></div></div>
-  <div class="prompt">Яка фігура має п’ять променів?</div>
-  <div class="options" data-question="1">
-   <button class="choice" data-correct="false">🔺 Трикутник</button>
-   <button class="choice" data-correct="true">⭐ П’ятикутна зірка</button>
-   <button class="choice" data-correct="false">⚪ Коло</button>
-  </div>
-  <div class="feedback" aria-live="polite"></div>
-  <button class="hint" type="button">💡 Підказка</button><div class="hintbox">Порахуй гострі кінчики фігури. У п’ятикутної зірки їх п’ять.</div>
- </section>
+.buildchoices{margin-bottom:14px}.buildchoices .choice.selected{background:#fff2bf;border-color:#f0bd3e;box-shadow:0 4px #d6a33a;transform:translateY(-2px)}.buildpreview button{margin:6px 4px 0}@media(max-width:720px){.buildchoices{grid-template-columns:1fr}.buildchoices .choice{display:flex;align-items:center;gap:12px;text-align:left}.buildchoices .choice .big{margin:0}}
+</style></head><body><div class="snow"></div>
+<header class="hero"><div class="wrap"><div class="top"><div class="logo">✨ STEM-ПРИГОДИ</div><div class="tag">🎄 Місія для 5–7 років</div></div><img class="heroimg" src="assets/cover.webp" alt="Казкова зимова майстерня, діти, чарівник та сяюча Різдвяна зірка"><div class="intro"><h1>Таємниця Різдвяної зірки</h1><p>Ой лишенько! Різдвяна зірка згасла. Допоможи Совеняті й друзям повернути її сяйво. На тебе чекають 5 веселих зупинок!</p><button class="start" onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">🚀 Почати пригоду!</button></div></div></header>
+<main class="wrap"><div class="buddy"><div class="buddyface">🦉</div><div><strong>Привіт, досліднику!</strong><p>Я Совеня Пізнайко. Натискай на зупинки, обирай відповіді та збирай чарівні зірочки. Якщо буде складно — я підкажу! ✨</p></div></div>
+<h2 class="maptitle" id="map">🗺️ Мапа твоєї пригоди</h2><div class="map"><button class="stop" onclick="go(1)"><span class="emoji">⭐</span>Зіркова форма<small>Зупинка 1</small></button><button class="stop" onclick="go(2)"><span class="emoji">🔦</span>Таємниця світла<small>Зупинка 2</small></button><button class="stop" onclick="go(3)"><span class="emoji">💡</span>Запали LED<small>Зупинка 3</small></button><button class="stop" onclick="go(4)"><span class="emoji">🛠️</span>Майстерня<small>Зупинка 4</small></button><button class="stop" onclick="go(5)"><span class="emoji">🎁</span>Фінал<small>Зупинка 5</small></button><button class="stop" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})"><span class="emoji">🏮</span>Майстерня винахідника<small>Бонусна місія</small></button></div>
+<div class="progressbox"><div class="progressline"><span>🌟 Твої чарівні зірочки</span><span id="score">0 / 5</span></div><div class="bar"><div class="barin" id="bar"></div></div></div>
+<section class="scene" id="q1"><div class="scenehead"><div class="num">1</div><div><h2>Знайди зіркову форму!</h2><p>Совеня знайшло фігури на снігу. Яка з них схожа на Різдвяну зірку?</p></div></div><img class="sceneimg" src="assets/math.webp" alt="Математична зірка серед геометричних фігур"><div class="say">👆 Обери фігуру з п'ятьма промінчиками!</div><div class="choices" data-q="1"><button class="choice" data-ok="0"><span class="big">🔺</span>Трикутник</button><button class="choice" data-ok="1"><span class="big">⭐</span>П'ятикутна зірка</button><button class="choice" data-ok="0"><span class="big">⚪</span>Коло</button></div><div class="feedback" aria-live="polite"></div><button class="hintbtn">💛 Підказка Совеняти</button><div class="hint">Порахуй гострі кінчики зірочки. Їх має бути п'ять!</div><div class="win">🌟 Молодець! Перша зірочка повернулася на небо!</div></section>
+<div class="minigame" id="star-game"><h3>🧩 Мінігра: склади чарівну зірку</h3><p>Натискай на промінчики, щоб додати їх до зірки. Збери всі п’ять!</p><div class="starboard" id="starboard"><span style="font-size:18px;font-weight:900;color:#6a87a5">Тут з’являться промінчики</span></div><div class="starboard" aria-label="Промінчики для складання" style="margin-top:9px"><button class="starbit" data-ray="1" aria-label="Промінчик 1">⭐</button><button class="starbit" data-ray="2" aria-label="Промінчик 2">⭐</button><button class="starbit" data-ray="3" aria-label="Промінчик 3">⭐</button><button class="starbit" data-ray="4" aria-label="Промінчик 4">⭐</button><button class="starbit" data-ray="5" aria-label="Промінчик 5">⭐</button></div><div class="starstatus" id="starstatus" aria-live="polite">Зібрано: 0 із 5</div><button class="mini-reset" id="starreset">Почати складання знову</button></div>
+<section class="scene" id="q2"><div class="scenehead"><div class="num">2</div><div><h2>Куди проходить промінчик?</h2><p>Ліхтарик хоче зазирнути крізь різні матеріали. Допоможи йому!</p></div></div><img class="sceneimg" src="assets/light.webp" alt="Дослід зі світлом та різними матеріалами"><div class="say">🔦 Крізь що можна добре бачити предмети?</div><div class="choices" data-q="2"><button class="choice" data-ok="1"><span class="big">🪟</span>Прозоре скло</button><button class="choice" data-ok="0"><span class="big">📦</span>Щільний картон</button><button class="choice" data-ok="0"><span class="big">🧱</span>Цегла</button></div><div class="feedback" aria-live="polite"></div><button class="hintbtn">💛 Підказка Совеняти</button><div class="hint">Крізь прозоре скло видно предмети. А картон і цегла світло затуляють.</div><div class="win">🌟 Так! Ти розгадав таємницю світла!</div></section>
+<div class="minigame" id="light-game"><h3>🔦 Мінілабораторія: випробуй світло</h3><p>Обери матеріал і подивись, чи пройде крізь нього промінчик ліхтарика.</p><div class="labmaterials"><button class="material" data-light="100"><span>🪟</span>Прозоре скло</button><button class="material" data-light="35"><span>📄</span>Тонкий папір</button><button class="material" data-light="0"><span>📦</span>Щільний картон</button></div><div class="beam"><i id="beamfill"></i></div><div class="labresult" id="labresult" aria-live="polite">Обери матеріал для досліду!</div><button class="mini-reset" id="lightreset">Очистити дослід</button></div>
+<section class="scene" id="q3"><div class="scenehead"><div class="num">3</div><div><h2>Допоможи зірочці засвітитися!</h2><p>У майстерні є батарейка, дротики та маленький LED. Що потрібно, щоб він засвітився?</p></div></div><img class="sceneimg" src="assets/led.webp" alt="Світлодіод та електричне коло"><div class="say">💡 Обери, що потрібно для світла!</div><div class="choices" data-q="3"><button class="choice" data-ok="0"><span class="big">🔋</span>Просто покласти LED біля батарейки</button><button class="choice" data-ok="1"><span class="big">🔌</span>Замкнене коло й правильне під'єднання</button><button class="choice" data-ok="0"><span class="big">✂️</span>Розірвати дротик</button></div><div class="feedback" aria-live="polite"></div><button class="hintbtn">💛 Підказка Совеняти</button><div class="hint">Струм має пройти замкненим колом. А LED потрібно під'єднати правильно — з урахуванням плюсика й мінусика.</div><div class="win">🌟 Блискуче! Електрична зірочка засвітилася!</div></section>
+<section class="scene" id="q4"><div class="scenehead"><div class="num">4</div><div><h2>Майстерня винахідників</h2><p>Зірці потрібне прозоре віконце. Допоможи обрати матеріал!</p></div></div><img class="sceneimg" src="assets/workshop.webp" alt="Казкова майстерня для створення різдвяної зірки"><div class="say">🧰 Що пропускає світло найкраще?</div><div class="choices" data-q="4"><button class="choice" data-ok="1"><span class="big">✨</span>Прозора плівка</button><button class="choice" data-ok="0"><span class="big">📦</span>Щільний картон</button><button class="choice" data-ok="0"><span class="big">🪵</span>Дерев'яна дощечка</button></div><div class="feedback" aria-live="polite"></div><button class="hintbtn">💛 Підказка Совеняти</button><div class="hint">Прозора плівка пропускає світло, а картон і дерево його затуляють.</div><div class="win">🌟 Чудовий вибір! Віконце готове!</div></section>
 
- <section class="quest" id="q2">
-  <div class="qhead"><div class="qnum">2</div><div><h3>Таємниця світла</h3><p>Хлопчик світить ліхтариком на різні матеріали. Передбач, що станеться зі світлом.</p></div></div>
-  <div class="prompt">Що найкраще пропускає світло, щоб крізь нього було добре видно?</div>
-  <div class="options" data-question="2">
-   <button class="choice" data-correct="true">🪟 Прозоре скло</button>
-   <button class="choice" data-correct="false">📄 Щільний картон</button>
-   <button class="choice" data-correct="false">🧱 Цегла</button>
-  </div>
-  <div class="feedback" aria-live="polite"></div>
-  <button class="hint" type="button">💡 Підказка</button><div class="hintbox">Крізь прозоре скло можна бачити предмети. Тонкий папір може пропускати частину світла, але розсіює його.</div>
- </section>
+<section class="scene" id="builder">
+  <div class="scenehead"><div class="num">✨</div><div><h2>Велика майстерня: створи власний ліхтарик!</h2><p>Тепер ти не просто відповідаєш — ти винахідник. Обери деталі для різдвяного ліхтарика.</p></div></div>
+  <div class="say">🧰 Крок 1. З чого буде корпус?</div>
+  <div class="choices buildchoices" data-part="body"><button class="choice" data-value="cardboard"><span class="big">📦</span>Картон</button><button class="choice" data-value="paper"><span class="big">📄</span>Тонкий папір</button><button class="choice" data-value="glass"><span class="big">🫙</span>Прозора баночка</button></div>
+  <div class="say">🪟 Крок 2. Яке зробимо віконце?</div>
+  <div class="choices buildchoices" data-part="window"><button class="choice" data-value="film"><span class="big">🪟</span>Прозора плівка</button><button class="choice" data-value="foil"><span class="big">✨</span>Фольга</button><button class="choice" data-value="wood"><span class="big">🪵</span>Дерев’яна дощечка</button></div>
+  <div class="say">🔦 Крок 3. Чим освітимо ліхтарик?</div>
+  <div class="choices buildchoices" data-part="light"><button class="choice" data-value="flashlight"><span class="big">🔦</span>Ліхтарик</button><button class="choice" data-value="sun"><span class="big">☀️</span>Сонячне світло</button><button class="choice" data-value="candle"><span class="big">🕯️</span>Свічка</button></div>
+  <div style="margin-top:16px;background:linear-gradient(135deg,#e8f7ff,#fff5cf);border:3px solid #d8ebf7;border-radius:22px;padding:16px;text-align:center"><div id="lantern" style="font-size:78px;line-height:1.3;filter:drop-shadow(0 4px 8px #e6bd52)">🏮</div><div id="buildstatus" class="labresult" aria-live="polite">Обери три деталі, щоб зібрати свій ліхтарик!</div><button class="mini-reset" id="testbuild">🧪 Перевірити винахід</button><button class="mini-reset" id="resetbuild" style="background:#6684a6">Почати спочатку</button></div>
+  <div class="say" style="margin-top:18px">🏡 Справжній дослід удома — разом із дорослим</div><p>Візьми ліхтарик і по черзі посвітити крізь прозору плівку, тонкий папір та картон. Подивись: де світло проходить добре, де розсіюється, а де зупиняється?</p><p><strong>Правило безпеки:</strong> використовуй лише ліхтарик. Не бери свічку, сірники чи гарячі лампи. Не світи в очі.</p>
+</section>
 
- <section class="quest" id="q3">
-  <div class="qhead"><div class="qnum">3</div><div><h3>Запали LED</h3><p>У майстерні є батарейка, вимикач і світлодіод. Згадай, що потрібно, щоб LED засвітився.</p></div></div>
-  <div class="prompt">Обери правильне твердження.</div>
-  <div class="options" data-question="3">
-   <button class="choice" data-correct="false">Достатньо просто покласти LED біля батарейки.</button>
-   <button class="choice" data-correct="true">Потрібне замкнене коло та правильне під’єднання LED.</button>
-   <button class="choice" data-correct="false">Вимикач має весь час залишатися розімкненим.</button>
-  </div>
-  <div class="feedback" aria-live="polite"></div>
-  <button class="hint" type="button">💡 Підказка</button><div class="hintbox">Струм проходить лише замкненим електричним колом. Світлодіод важливо під’єднати з правильною полярністю.</div>
- </section>
-
- <section class="quest" id="q4">
-  <div class="qhead"><div class="qnum">4</div><div><h3>Майстерня винахідника</h3><p>Зірці потрібне прозоре віконце. Обери матеріал, крізь який світло добре проходитиме.</p></div></div>
-  <div class="prompt">Що обереш для віконця?</div>
-  <div class="options" data-question="4">
-   <button class="choice" data-correct="true">✨ Прозору плівку</button>
-   <button class="choice" data-correct="false">📦 Щільний картон</button>
-   <button class="choice" data-correct="false">🪵 Дерев’яну дощечку</button>
-  </div>
-  <div class="feedback" aria-live="polite"></div>
-  <button class="hint" type="button">💡 Підказка</button><div class="hintbox">Прозора плівка пропускає світло. Картон і дерево його затуляють.</div>
- </section>
-
- <section class="quest" id="q5">
-  <div class="qhead"><div class="qnum">5</div><div><h3>Фінальна загадка</h3><p>Совеня хоче перевірити, чи ти готовий стати STEM-дослідником.</p></div></div>
-  <div class="prompt">Що означає STEM?</div>
-  <div class="options" data-question="5">
-   <button class="choice" data-correct="false">Лише малювання та співи</button>
-   <button class="choice" data-correct="true">Наука, технології, інженерія та математика</button>
-   <button class="choice" data-correct="false">Тільки читання казок</button>
-  </div>
-  <div class="feedback" aria-live="polite"></div>
-  <button class="hint" type="button">💡 Підказка</button><div class="hintbox">STEM поєднує чотири напрями: Science, Technology, Engineering, Mathematics.</div>
- </section>
-
- <div class="finish">
-  <div class="medal" id="medal">🌟</div>
-  <h2 id="finishTitle">Твоя пригода триває!</h2>
-  <p id="finishText">Виконай усі п’ять завдань, щоб побачити, чи вдалося повернути сяйво Різдвяній зірці.</p>
-  <div class="actions" style="justify-content:center">
-   <button class="primary" id="again">Почати спочатку</button>
-  </div>
- </div>
-</main>
-<footer>STEM-клуб для початківців · Навчайся, досліджуй, вигадуй! ✨</footer>
+<section class="scene" id="q5"><div class="scenehead"><div class="num">5</div><div><h2>Останній крок — STEM!</h2><p>Совеня питає: кого можна назвати STEM-дослідником?</p></div></div><div class="say">🧠 Що поєднує STEM?</div><div class="choices" data-q="5"><button class="choice" data-ok="0"><span class="big">🎨</span>Тільки малювання</button><button class="choice" data-ok="1"><span class="big">🔬</span>Наука, технології, інженерія й математика</button><button class="choice" data-ok="0"><span class="big">📖</span>Тільки читання казок</button></div><div class="feedback" aria-live="polite"></div><button class="hintbtn">💛 Підказка Совеняти</button><div class="hint">STEM — це чотири напрями: наука, технології, інженерія та математика. Вони допомагають досліджувати світ і створювати нове!</div><div class="win">🌟 Ура! Ти справжній STEM-дослідник!</div></section>
+<div class="final" id="final"><img src="assets/final.webp" alt="Різдвяна зірка знову сяє над казковим містечком"><h2 id="finaltitle">Зірка чекає на твою допомогу!</h2><p id="finaltext">Пройди всі п'ять зупинок і поверни світло в зимове містечко.</p><button class="reset" id="reset">🔄 Почати пригоду спочатку</button></div></main><footer>❄️ STEM-пригода · Досліджуй, вигадуй, запитуй! ⭐</footer>
 <script>
-const completed=new Set();
-function update(){
- const n=completed.size;
- document.getElementById('score').textContent=n+' із 5';
- document.getElementById('progress').style.width=(n/5*100)+'%';
- if(n===5){
-  document.getElementById('medal').textContent='🏆✨';
-  document.getElementById('finishTitle').textContent='Місію виконано!';
-  document.getElementById('finishText').textContent='Ти допоміг повернути сяйво Різдвяній зірці! Тепер ти справжній STEM-дослідник.';
- }else{
-  document.getElementById('medal').textContent='🌟';
-  document.getElementById('finishTitle').textContent='Твоя пригода триває!';
-  document.getElementById('finishText').textContent='Виконай усі п’ять завдань, щоб повернути сяйво Різдвяній зірці.';
- }
-}
-document.querySelectorAll('.options').forEach(group=>{
- group.querySelectorAll('.choice').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-   if(completed.has(group.dataset.question))return;
-   group.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected','correct','wrong'));
-   btn.classList.add('selected');
-   const feedback=group.parentElement.querySelector('.feedback');
-   if(btn.dataset.correct==='true'){
-    btn.classList.add('correct');feedback.textContent='Чудово! Ти знайшов правильну відповідь. + ⭐';
-    feedback.className='feedback good';completed.add(group.dataset.question);update();
-   }else{
-    btn.classList.add('wrong');feedback.textContent='Не зовсім! Спробуй ще раз або скористайся підказкою.';
-    feedback.className='feedback try';
-   }
-  });
- });
-});
-document.querySelectorAll('.hint').forEach(btn=>btn.addEventListener('click',()=>btn.nextElementSibling.classList.toggle('show')));
-document.getElementById('again').addEventListener('click',()=>{
- completed.clear();
- document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected','correct','wrong'));
- document.querySelectorAll('.feedback').forEach(f=>{f.textContent='';f.className='feedback'});
- document.querySelectorAll('.hintbox').forEach(h=>h.classList.remove('show'));
- update();window.scrollTo({top:0,behavior:'smooth'});
-});
-</script>
-</body>
-</html>
+const done=new Set();function refresh(){let n=done.size;document.getElementById('score').textContent=n+' / 5';document.getElementById('bar').style.width=(n*20)+'%';document.querySelectorAll('.stop').forEach((b,i)=>b.classList.toggle('done',done.has(String(i+1))));if(n===5){document.getElementById('finaltitle').textContent='🎉 УРА! РІЗДВЯНА ЗІРКА ЗНОВУ СЯЄ!';document.getElementById('finaltext').textContent='Ти пройшов усі випробування, допоміг друзям і став справжнім STEM-дослідником! П’ять зірочок — твоя нагорода! ⭐⭐⭐⭐⭐';}else{document.getElementById('finaltitle').textContent='Зірка чекає на твою допомогу!';document.getElementById('finaltext').textContent='Ще '+(5-n)+' зупинок — і зимове містечко знову засяє!';}}
+function go(n){document.getElementById('q'+n).scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('.choices').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{let id=g.dataset.q;if(done.has(id))return;g.querySelectorAll('.choice').forEach(x=>x.classList.remove('good','bad'));let f=g.parentElement.querySelector('.feedback');if(b.dataset.ok==='1'){b.classList.add('good');f.textContent='✨ Так-так! Саме так! Ти молодець!';f.style.color='#19845d';g.parentElement.querySelector('.win').classList.add('show');done.add(id);refresh();}else{b.classList.add('bad');f.textContent='Ой, спробуй ще раз! Совеня в тебе вірить 🦉';f.style.color='#c34d68';}})));
+document.querySelectorAll('.hintbtn').forEach(b=>b.addEventListener('click',()=>b.nextElementSibling.classList.toggle('show')));
+document.getElementById('reset').addEventListener('click',()=>{done.clear();document.querySelectorAll('.choice').forEach(b=>b.classList.remove('good','bad'));document.querySelectorAll('.feedback').forEach(f=>f.textContent='');document.querySelectorAll('.win,.hint').forEach(x=>x.classList.remove('show'));refresh();window.scrollTo({top:0,behavior:'smooth'});});
+// Мінігра зі складанням зірки: кожен промінчик додається натисканням — зручно і на сенсорному екрані.
+const rays=new Set();
+const starboard=document.getElementById('starboard');
+function updateStar(){document.getElementById('starstatus').textContent=`Зібрано: ${rays.size} із 5`;starboard.innerHTML=rays.size?'<span style="font-size:54px;filter:drop-shadow(0 3px 2px #e4b83b)">⭐</span>'.repeat(1):'<span style="font-size:18px;font-weight:900;color:#6a87a5">Тут з’являться промінчики</span>';if(rays.size===5){document.getElementById('starstatus').textContent='🎉 Чудово! У тебе вийшла п’ятикутна зірка!';starboard.innerHTML='<span style="font-size:82px;filter:drop-shadow(0 4px 5px #e6b83c)">🌟</span>';}}
+document.querySelectorAll('.starbit').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.ray;if(rays.has(n))return;rays.add(n);b.classList.add('used');updateStar();}));
+document.getElementById('starreset').addEventListener('click',()=>{rays.clear();document.querySelectorAll('.starbit').forEach(b=>b.classList.remove('used'));updateStar();});
+// Дослід: скло пропускає світло, тонкий папір частково розсіює, картон не пропускає.
+document.querySelectorAll('.material').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.material').forEach(x=>x.classList.remove('active'));b.classList.add('active');const v=Number(b.dataset.light);document.getElementById('beamfill').style.width=v+'%';const messages={100:'✨ Світло проходить добре! Крізь прозоре скло можна бачити предмети.',35:'🌤️ Частина світла проходить і розсіюється. Папір може виглядати напівпрозорим.',0:'🌑 Промінчик зупинився. Щільний картон — непрозорий.'};document.getElementById('labresult').textContent=messages[v];}));
+document.getElementById('lightreset').addEventListener('click',()=>{document.querySelectorAll('.material').forEach(x=>x.classList.remove('active'));document.getElementById('beamfill').style.width='0';document.getElementById('labresult').textContent='Обери матеріал для досліду!';});
+refresh();
+
+// Конструктор ліхтарика: вибір деталей працює натисканням на телефоні й комп’ютері.
+const build={body:null,window:null,light:null};
+document.querySelectorAll('.buildchoices').forEach(group=>group.querySelectorAll('.choice').forEach(button=>button.addEventListener('click',()=>{group.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');build[group.dataset.part]=button.dataset.value;document.getElementById('buildstatus').textContent='Чудовий вибір! Обери решту деталей.';})));
+document.getElementById('testbuild').addEventListener('click',()=>{const status=document.getElementById('buildstatus');if(!build.body||!build.window||!build.light){status.textContent='Спочатку обери корпус, віконце та джерело світла.';return;}if(build.light==='candle'){status.textContent='Свічка може спричинити опік або пожежу. Для дитячого досліду обираємо безпечний ліхтарик або сонячне світло.';document.getElementById('lantern').textContent='🚫🕯️';return;}if(build.window!=='film'){status.textContent='Спробуй ще раз: для віконця потрібен прозорий матеріал, щоб світло проходило крізь нього.';document.getElementById('lantern').textContent='🏮';return;}if(build.light==='sun'){status.textContent='Гарна ідея! Сонячне світло працюватиме вдень біля вікна. У темряві воно не світитиме.';}else{status.textContent='🎉 Винахід працює! Прозоре віконце пропускає світло, а ліхтарик освітлює зірку.';}document.getElementById('lantern').textContent='🏮✨';});
+document.getElementById('resetbuild').addEventListener('click',()=>{build.body=build.window=build.light=null;document.querySelectorAll('.buildchoices .choice').forEach(x=>x.classList.remove('selected'));document.getElementById('lantern').textContent='🏮';document.getElementById('buildstatus').textContent='Обери три деталі, щоб зібрати свій ліхтарик!';});
+
+</script></body></html>
